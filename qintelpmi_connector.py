@@ -109,7 +109,9 @@ class QintelPmiConnector(BaseConnector):
             if timestamps:
                 for t in timestamps:
                     if t["context"] == "observed":
-                        obs_return["observation_date"] = make_timestamp(t["value"]).strftime(DATE_FORMAT)
+                        obs_return["observation_date"] = make_timestamp(t["value"]).strftime(
+                            DATE_FORMAT
+                        )
 
             observations_data.append(obs_return)
 
@@ -122,12 +124,16 @@ class QintelPmiConnector(BaseConnector):
 
         ret_data["affected_system"] = reduce_item(data, ("attributes", "affected_system", "name"))
 
-        ret_data["affected_versions"] = reduce_item(data, ("attributes", "affected_system", "versions"))
+        ret_data["affected_versions"] = reduce_item(
+            data, ("attributes", "affected_system", "versions")
+        )
 
         if isinstance(ret_data["affected_versions"], list):
             ret_data["affected_versions"] = ", ".join(ret_data["affected_versions"])
 
-        ret_data["last_observed"] = make_timestamp(reduce_item(data, ("attributes", "last_observed"))).strftime(DATE_FORMAT)
+        ret_data["last_observed"] = make_timestamp(
+            reduce_item(data, ("attributes", "last_observed"))
+        ).strftime(DATE_FORMAT)
 
         ret_data["pmi_url"] = CVE_URL.format(cve=cve)
 
@@ -163,7 +169,9 @@ class QintelPmiConnector(BaseConnector):
             self.error_print("data processing error", traceback.format_exc())
             return action_result.set_status(phantom.APP_ERROR, ERR_PROCESS_RV.format(err=str(e)))
 
-        action_result.set_summary({"observation_count": len(obvs_data), "last_observed": ret_data.get("last_observed")})
+        action_result.set_summary(
+            {"observation_count": len(obvs_data), "last_observed": ret_data.get("last_observed")}
+        )
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
