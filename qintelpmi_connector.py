@@ -31,7 +31,7 @@ from dateutil.parser import parse as parse_dt
 from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
-from qintelpmi_consts import *
+import qintelpmi_consts as consts
 from qintelpmi_helper import search_pmi
 
 
@@ -80,7 +80,9 @@ class QintelPmiConnector(BaseConnector):
             res = search_pmi(None, "ping", **self.client_args)
             self.debug_print(f"pmi test connectivity return: {res}")
         except Exception as e:
-            return action_result.set_status(phantom.APP_ERROR, ERR_TEST_CONN.format(err=str(e)))
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.ERR_TEST_CONN.format(err=str(e))
+            )
 
         self.save_progress("Test Connectivity Passed")
         return action_result.set_status(phantom.APP_SUCCESS)
@@ -110,7 +112,7 @@ class QintelPmiConnector(BaseConnector):
                 for t in timestamps:
                     if t["context"] == "observed":
                         obs_return["observation_date"] = make_timestamp(t["value"]).strftime(
-                            DATE_FORMAT
+                            consts.DATE_FORMAT
                         )
 
             observations_data.append(obs_return)
@@ -133,9 +135,9 @@ class QintelPmiConnector(BaseConnector):
 
         ret_data["last_observed"] = make_timestamp(
             reduce_item(data, ("attributes", "last_observed"))
-        ).strftime(DATE_FORMAT)
+        ).strftime(consts.DATE_FORMAT)
 
-        ret_data["pmi_url"] = CVE_URL.format(cve=cve)
+        ret_data["pmi_url"] = consts.CVE_URL.format(cve=cve)
 
         return ret_data
 
@@ -153,7 +155,7 @@ class QintelPmiConnector(BaseConnector):
         try:
             data = rv.get("data", [])
             if not data:
-                ret_data = {"pmi_url": CVE_URL.format(cve=cve)}
+                ret_data = {"pmi_url": consts.CVE_URL.format(cve=cve)}
                 obvs_data = []
 
                 action_result.add_data(ret_data)
@@ -167,7 +169,9 @@ class QintelPmiConnector(BaseConnector):
                     action_result.add_data(ret_data)
         except Exception as e:
             self.error_print("data processing error", traceback.format_exc())
-            return action_result.set_status(phantom.APP_ERROR, ERR_PROCESS_RV.format(err=str(e)))
+            return action_result.set_status(
+                phantom.APP_ERROR, consts.ERR_PROCESS_RV.format(err=str(e))
+            )
 
         action_result.set_summary(
             {"observation_count": len(obvs_data), "last_observed": ret_data.get("last_observed")}
@@ -215,7 +219,7 @@ class QintelPmiConnector(BaseConnector):
             "remote": config.get("remote"),
             "client_id": config["client_id"],
             "client_secret": config["client_secret"],
-            "user_agent": USER_AGENT,
+            "user_agent": consts.USER_AGENT,
             "logger": self.debug_print,
             "proxies": self._proxies,
         }
