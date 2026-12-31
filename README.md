@@ -1,10 +1,10 @@
 # Qintel PMI
 
-Publisher: Qintel, LLC \
-Connector Version: 1.0.1 \
-Product Vendor: Qintel, LLC \
-Product Name: PMI \
-Minimum Product Version: 5.3.0
+Publisher: Qintel, LLC <br>
+Connector Version: 1.0.1 <br>
+Product Vendor: Qintel, LLC <br>
+Product Name: PMI <br>
+Minimum Product Version: 7.0.0
 
 Qintel’s Patch Management Intelligence (PMI) product simplifies the vulnerability management process by providing vital context around reported Common Vulnerabilities and Exposures. With this app, users can query PMI to surface CVEs that are known by Qintel to be leveraged by adversaries of all stripes
 
@@ -20,14 +20,14 @@ VARIABLE | REQUIRED | TYPE | DESCRIPTION
 
 ### Supported Actions
 
-[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration \
+[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration <br>
 [get cve intel](#action-get-cve-intel) - Fetch CVE intel observations from PMI
 
 ## action: 'test connectivity'
 
 Validate the asset configuration for connectivity using supplied configuration
 
-Type: **test** \
+Type: **test** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -42,7 +42,7 @@ No Output
 
 Fetch CVE intel observations from PMI
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -75,7 +75,7 @@ ______________________________________________________________________
 
 Auto-generated Splunk SOAR Connector documentation.
 
-Copyright 2025 Splunk Inc.
+Copyright 2026 Splunk Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
