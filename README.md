@@ -1,7 +1,7 @@
 # Qintel PMI
 
 Publisher: Qintel, LLC <br>
-Connector Version: 1.0.1 <br>
+Connector Version: 1.1.0 <br>
 Product Vendor: Qintel, LLC <br>
 Product Name: PMI <br>
 Minimum Product Version: 7.0.0
