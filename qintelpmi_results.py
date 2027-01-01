@@ -1,4 +1,4 @@
-# File: qintelpmi_results.py
+# This source file is qintelpmi_results.py.
 #
 # Copyright (c) Qintel, LLC, 2022-2025
 #

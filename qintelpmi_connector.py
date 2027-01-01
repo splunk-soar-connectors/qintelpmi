@@ -1,4 +1,4 @@
-# File: qintelpmi_connector.py
+# This source file is qintelpmi_connector.py.
 #
 # Copyright (c) Qintel, LLC, 2022-2025
 #

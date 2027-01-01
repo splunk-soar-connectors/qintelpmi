@@ -1,4 +1,4 @@
-# File: qintelpmi_consts.py
+# This source file is qintelpmi_consts.py.
 #
 # Copyright (c) Qintel, LLC, 2022-2025
 #

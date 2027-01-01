@@ -1,4 +1,4 @@
-# File: qintelpmi_helper.py
+# This source file is qintelpmi_helper.py.
 #
 # Copyright (c) Qintel, LLC, 2022-2025
 #
